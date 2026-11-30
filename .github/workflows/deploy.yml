@@ -41,5 +41,5 @@ jobs:
           protocol: ftps
           security: strict
           local-dir: ./dist/
-          # Usa ./ si la cuenta FTP ya abre en public_html.
-          server-dir: ${{ vars.HOSTINGER_FTP_DIR || 'public_html/' }}
+          # La cuenta FTP de este sitio ya abre en public_html.
+          server-dir: ${{ vars.HOSTINGER_FTP_DIR || './' }}
