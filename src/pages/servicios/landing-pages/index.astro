@@ -1,0 +1,1111 @@
+---
+import Header from "../../../components/Header.astro";
+import Footer from "../../../components/Footer.astro";
+import Preloader from "../../../components/Preloader.astro";
+
+const seoTitle = "Diseño de Landing Pages en Colombia | infiCode";
+const seoDescription =
+    "Diseñamos y desarrollamos landing pages personalizadas para empresas y profesionales en Colombia. Diseño aprobado antes del desarrollo y evaluación técnica.";
+const canonicalURL = new URL("/servicios/landing-pages/", Astro.site);
+const socialImageURL = new URL("/IMGs/infiCode-icon_4K.jpg", Astro.site);
+const whatsappNumber = "573105643869";
+const whatsappMessage =
+    "Hola, infiCode. Estoy interesado/a en desarrollar una landing page para mi negocio y me gustaría recibir asesoría.";
+const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
+
+const serviceStructuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "Organization",
+            "@id": "https://inficode.co/#organization",
+            name: "infiCode",
+            url: "https://inficode.co/",
+        },
+        {
+            "@type": "Service",
+            "@id": `${canonicalURL.href}#service`,
+            name: "Diseño y desarrollo de landing pages",
+            serviceType: "Diseño y desarrollo de landing pages",
+            description: seoDescription,
+            url: canonicalURL.href,
+            areaServed: {
+                "@type": "Country",
+                name: "Colombia",
+            },
+            provider: {
+                "@id": "https://inficode.co/#organization",
+            },
+        },
+    ],
+};
+
+const useCases = [
+    "Presentar servicios profesionales y explicar cómo ayudan a sus clientes.",
+    "Promocionar un producto, una campaña o un lanzamiento.",
+    "Recibir solicitudes de información sobre una oferta o propuesta comercial.",
+    "Facilitar el contacto directo por WhatsApp o mediante un formulario.",
+    "Dar un siguiente paso claro a las personas interesadas en el negocio.",
+    "Captar potenciales clientes con una página enfocada en una acción.",
+];
+
+const possibleFeatures = [
+    "Diseño visual personalizado para la identidad y los objetivos del negocio.",
+    "Adaptación a móviles, tablets y computadores.",
+    "Secciones organizadas para presentar la oferta y guiar a quien visita la página.",
+    "Botones de contacto por WhatsApp y formularios de contacto.",
+    "Integración con redes sociales.",
+    "Optimización de imágenes para favorecer una carga eficiente.",
+    "SEO básico en la estructura y el contenido de la página.",
+    "Integración con herramientas de analítica como Google Analytics.",
+    "Asesoría para adquirir dominio y hosting, y configuración del sitio.",
+];
+
+const processSteps = [
+    {
+        title: "Conocemos tu negocio",
+        description:
+            "Identificamos los objetivos de la página, a quién se dirige, qué necesitas y cuál es la identidad visual de tu negocio.",
+    },
+    {
+        title: "Creamos un prototipo visual",
+        description:
+            "Diseñamos una propuesta inicial con sus secciones para que puedas visualizar cómo quedaría tu landing page.",
+    },
+    {
+        title: "Revisamos y aprobamos el diseño",
+        description:
+            "Puedes solicitar ajustes, agregar secciones o quitar las que no necesitas. No comenzamos el desarrollo hasta que apruebes la propuesta visual.",
+    },
+    {
+        title: "Preparamos el contenido",
+        description:
+            "Después de aprobar el diseño, solicitamos los textos de cada sección. Puedes entregar tus propios textos y podemos ayudarte con la redacción cuando lo necesites.",
+    },
+    {
+        title: "Desarrollamos la landing page",
+        description:
+            "Convertimos el diseño aprobado en una página funcional y adaptable a móviles, tablets y computadores.",
+    },
+    {
+        title: "Configuramos dominio y hosting",
+        description:
+            "Te asesoramos en la adquisición del dominio y el hosting y, posteriormente, nos encargamos de su configuración.",
+    },
+    {
+        title: "Evaluamos y entregamos",
+        description:
+            "Realizamos pruebas y verificaciones técnicas antes de publicar y entregar el proyecto.",
+    },
+];
+
+const clientMaterials = [
+    "Logo, paleta de colores y tipografía de marca, si ya los tienes.",
+    "Textos o información sobre el negocio, sus servicios, productos y objetivos.",
+    "Fotografías e imágenes que quieras utilizar.",
+    "Datos de contacto y enlaces a tus redes sociales.",
+];
+
+const guaranteeItems = [
+    "Visualización correcta en diferentes dispositivos.",
+    "Revisión de la escritura de los textos incluidos en el alcance.",
+    "Funcionamiento correcto de los elementos desarrollados.",
+    "Verificación de que la página cargue correctamente.",
+];
+
+const faqs = [
+    {
+        question: "¿Qué es una landing page?",
+        answer:
+            "Es una página de aterrizaje enfocada en presentar una oferta, producto o servicio y facilitar una acción concreta, como solicitar información o contactar al negocio.",
+    },
+    {
+        question: "¿Cuál es la diferencia entre una landing page y una página web corporativa?",
+        answer:
+            "Una landing page se organiza alrededor de una oferta y una acción específica. Una página web corporativa suele presentar de forma más amplia a la empresa, sus áreas, servicios y canales de contacto.",
+    },
+    {
+        question: "¿Para qué tipo de negocio es recomendable una landing page?",
+        answer:
+            "Puede ser útil para empresas, negocios y profesionales que necesitan presentar un servicio, producto, campaña u oferta y orientar a sus visitantes hacia un siguiente paso.",
+    },
+    {
+        question: "¿Puedo solicitar cambios en el diseño antes del desarrollo?",
+        answer:
+            "Sí. Puedes solicitar ajustes y agregar o quitar secciones durante la revisión. El desarrollo comienza cuando apruebas la propuesta visual.",
+    },
+    {
+        question: "¿Necesito entregar todos los textos y las imágenes?",
+        answer:
+            "No es necesario tener todo preparado. Puedes compartir la información y los recursos que tengas; te orientamos y podemos ayudarte con la redacción de los contenidos cuando lo necesites.",
+    },
+    {
+        question: "¿Ustedes me ayudan a comprar el dominio y hosting?",
+        answer:
+            "Sí. Te asesoramos para adquirirlos y, posteriormente, nos encargamos de la configuración necesaria para el proyecto.",
+    },
+    {
+        question: "¿La landing page se adapta a celulares?",
+        answer:
+            "Sí. Desarrollamos la página para que se adapte a móviles, tablets y computadores, y verificamos su visualización antes de entregarla.",
+    },
+    {
+        question: "¿Qué incluye la evaluación técnica de infiCode?",
+        answer:
+            "Antes de entregar, evaluamos SEO, accesibilidad, rendimiento y buenas prácticas con Google Lighthouse y PageSpeed Insights. El compromiso de 90/100 corresponde a la puntuación global; procuramos que cada categoría individual también supere 90.",
+    },
+    {
+        question: "¿Qué cubre la garantía?",
+        answer:
+            "Contempla la visualización en diferentes dispositivos, la revisión de escritura, el funcionamiento de los elementos desarrollados y la carga correcta de la página, dentro del diseño y alcance aprobados.",
+    },
+    {
+        question: "¿Puedo agregar nuevas secciones después de aprobar el diseño?",
+        answer:
+            "Puedes pedir ajustes, agregar o quitar secciones durante la revisión del diseño. Una vez aprobado, agregar secciones nuevas que no estén en el alcance aprobado no forma parte de la garantía.",
+    },
+];
+---
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content={seoDescription}>
+    <link rel="canonical" href={canonicalURL.href}>
+    <link rel="icon" href="/ICONs/icon-infiCode.png">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/estilos/1024.css">
+    <title>{seoTitle}</title>
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_CO">
+    <meta property="og:site_name" content="infiCode">
+    <meta property="og:title" content={seoTitle}>
+    <meta property="og:description" content={seoDescription}>
+    <meta property="og:url" content={canonicalURL.href}>
+    <meta property="og:image" content={socialImageURL.href}>
+    <meta property="og:image:alt" content="Símbolo de infiCode">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content={seoTitle}>
+    <meta name="twitter:description" content={seoDescription}>
+    <meta name="twitter:image" content={socialImageURL.href}>
+    <meta name="twitter:image:alt" content="Símbolo de infiCode">
+    <script type="application/ld+json" set:html={JSON.stringify(serviceStructuredData)} />
+</head>
+<body>
+    <Preloader />
+    <Header />
+
+    <main class="landing-page" id="inicio-servicios">
+        <nav class="lp-breadcrumb" aria-label="Ruta de navegación">
+            <a href="/">Inicio</a>
+            <span aria-hidden="true">/</span>
+            <a href="/servicios/">Servicios</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Landing pages</span>
+        </nav>
+
+        <section class="lp-hero" aria-labelledby="lp-title">
+            <div class="lp-hero__content">
+                <p class="lp-eyebrow">Diseño de landing pages en Colombia</p>
+                <h1 id="lp-title">Diseño y desarrollo de landing pages en Colombia</h1>
+                <p class="lp-lead">
+                    En infiCode diseñamos y desarrollamos landing pages personalizadas para empresas y profesionales que necesitan presentar sus servicios, promocionar productos o facilitar que sus potenciales clientes se pongan en contacto.
+                </p>
+                <div class="lp-actions">
+                    <a class="lp-button lp-button--primary" href={whatsappURL} target="_blank" rel="noopener noreferrer">
+                        Solicitar asesoría <span aria-hidden="true">→</span>
+                    </a>
+                    <a class="lp-button lp-button--secondary" href="#proceso">Conoce cómo trabajamos</a>
+                </div>
+                <p class="lp-service-area">Servicio de diseño y desarrollo para empresas y profesionales en Colombia.</p>
+            </div>
+            <div class="lp-hero__visual" aria-hidden="true">
+                <div class="lp-preview">
+                    <span class="lp-preview__label">Una página, una acción clara</span>
+                    <span class="lp-preview__title"></span>
+                    <span class="lp-preview__line"></span>
+                    <span class="lp-preview__line lp-preview__line--short"></span>
+                    <span class="lp-preview__button">Hablemos de tu proyecto <span>→</span></span>
+                </div>
+                <span class="lp-hero__orb lp-hero__orb--one"></span>
+                <span class="lp-hero__orb lp-hero__orb--two"></span>
+            </div>
+        </section>
+
+        <section class="lp-section lp-definition" aria-labelledby="lp-definition-title">
+            <div>
+                <p class="lp-eyebrow">Una página enfocada</p>
+                <h2 id="lp-definition-title">¿Qué es una landing page y para qué sirve?</h2>
+            </div>
+            <div class="lp-copy">
+                <p>
+                    Una landing page, o página de aterrizaje, es una página web creada alrededor de una oferta, un producto o un servicio específico. Su contenido presenta la información necesaria para que las personas entiendan qué ofreces y qué pueden hacer a continuación.
+                </p>
+                <p>
+                    Puede orientar a quien visita hacia una acción concreta, como pedir información, escribir por WhatsApp o enviar un formulario. Su función es facilitar ese siguiente paso; no garantiza ventas ni la llegada de clientes por sí sola.
+                </p>
+            </div>
+        </section>
+
+        <section class="lp-section lp-usecases" aria-labelledby="lp-usecases-title">
+            <div class="lp-section__heading">
+                <p class="lp-eyebrow">Una solución a la medida</p>
+                <h2 id="lp-usecases-title">Una landing page adaptada a tu negocio</h2>
+                <p>
+                    Cada proyecto se define según tus objetivos, tu público y la información disponible. Una landing page puede servir para diferentes iniciativas comerciales, entre ellas:
+                </p>
+            </div>
+            <ul class="lp-card-grid">
+                {useCases.map((useCase, index) => (
+                    <li class="lp-card">
+                        <span class="lp-card__number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                        <p>{useCase}</p>
+                    </li>
+                ))}
+            </ul>
+            <p class="lp-note">Estos son ejemplos: la estructura y el contenido se acuerdan para cada proyecto.</p>
+        </section>
+
+        <section class="lp-section lp-features" aria-labelledby="lp-features-title">
+            <div class="lp-section__heading">
+                <p class="lp-eyebrow">Según tu proyecto</p>
+                <h2 id="lp-features-title">¿Qué puede incluir?</h2>
+                <p>
+                    Proponemos las secciones y funcionalidades que tengan sentido para tus necesidades. Su implementación depende del alcance acordado para el proyecto.
+                </p>
+            </div>
+            <ul class="lp-feature-list">
+                {possibleFeatures.map((feature) => (
+                    <li><span aria-hidden="true">✓</span>{feature}</li>
+                ))}
+            </ul>
+            <p class="lp-note">
+                No todas las funcionalidades se incluyen automáticamente: las definimos contigo de acuerdo con los objetivos y el alcance de la landing page.
+            </p>
+        </section>
+
+        <section class="lp-section" id="proceso" aria-labelledby="lp-process-title">
+            <div class="lp-section__heading">
+                <p class="lp-eyebrow">Diseño aprobado antes de desarrollar</p>
+                <h2 id="lp-process-title">Nuestro proceso de diseño y desarrollo</h2>
+                <p>Avanzamos contigo en cada etapa y respetamos este orden antes de publicar el proyecto.</p>
+            </div>
+            <ol class="lp-process">
+                {processSteps.map((step, index) => (
+                    <li class="lp-process__step">
+                        <span class="lp-process__number">{String(index + 1).padStart(2, "0")}</span>
+                        <div>
+                            <h3>{step.title}</h3>
+                            <p>{step.description}</p>
+                        </div>
+                    </li>
+                ))}
+            </ol>
+        </section>
+
+        <section class="lp-section lp-client" aria-labelledby="lp-client-title">
+            <div class="lp-client__intro">
+                <p class="lp-eyebrow">Empezamos con lo que tienes</p>
+                <h2 id="lp-client-title">¿Qué necesitamos de ti?</h2>
+                <p>
+                    Para conocer tu proyecto, podemos solicitar algunos de estos elementos según lo que tengas disponible:
+                </p>
+            </div>
+            <ul class="lp-client__list">
+                {clientMaterials.map((material) => <li><span aria-hidden="true">+</span>{material}</li>)}
+            </ul>
+            <p class="lp-client__note">
+                No es obligatorio tener todo preparado. Te orientamos durante el proceso y podemos ayudarte con la redacción de contenidos cuando lo necesites.
+            </p>
+        </section>
+
+        <section class="lp-section lp-quality" aria-labelledby="lp-quality-title">
+            <div class="lp-quality__intro">
+                <p class="lp-eyebrow">Calidad técnica</p>
+                <h2 id="lp-quality-title">Evaluamos la página antes de entregarla</h2>
+                <p>
+                    Optimizamos las imágenes para favorecer una carga eficiente y evaluamos los proyectos con Google Lighthouse y PageSpeed Insights antes de entregarlos.
+                </p>
+            </div>
+            <div class="lp-quality__details">
+                <p>Las herramientas evalúan cuatro categorías, cada una con una puntuación de 0 a 100:</p>
+                <ul class="lp-score-list">
+                    <li>SEO</li>
+                    <li>Accesibilidad</li>
+                    <li>Rendimiento</li>
+                    <li>Buenas prácticas</li>
+                </ul>
+                <div class="lp-score-commitment">
+                    <span class="lp-score-commitment__value">90/100</span>
+                    <p>
+                        Compromiso de infiCode: garantizar una puntuación <strong>global mínima de 90/100</strong>. Además, procuramos que cada categoría individual supere los 90 puntos; ese resultado por categoría no forma parte de la garantía.
+                    </p>
+                </div>
+                <p class="lp-note">
+                    Las puntuaciones describen evaluaciones técnicas y no garantizan posiciones en Google, ventas ni resultados comerciales.
+                </p>
+            </div>
+        </section>
+
+        <section class="lp-section lp-guarantee" aria-labelledby="lp-guarantee-title">
+            <div class="lp-section__heading">
+                <p class="lp-eyebrow">Alcance aprobado</p>
+                <h2 id="lp-guarantee-title">¿Qué contempla nuestra garantía?</h2>
+                <p>Verificamos estos aspectos de la landing page desarrollada según el diseño y alcance aprobados:</p>
+            </div>
+            <ul class="lp-guarantee__list">
+                {guaranteeItems.map((item) => <li><span aria-hidden="true">✓</span>{item}</li>)}
+            </ul>
+            <p class="lp-note">
+                La garantía no contempla agregar secciones nuevas que no formen parte del diseño y alcance previamente aprobados.
+            </p>
+        </section>
+
+        <section class="lp-section lp-faq" aria-labelledby="lp-faq-title">
+            <div class="lp-section__heading">
+                <p class="lp-eyebrow">Respuestas claras</p>
+                <h2 id="lp-faq-title">Preguntas frecuentes sobre landing pages</h2>
+            </div>
+            <div class="lp-faq__list">
+                {faqs.map((faq) => (
+                    <details>
+                        <summary>{faq.question}</summary>
+                        <p>{faq.answer}</p>
+                    </details>
+                ))}
+            </div>
+        </section>
+
+        <section class="lp-cta" aria-labelledby="lp-cta-title">
+            <div>
+                <p class="lp-eyebrow">Demos forma a tu idea</p>
+                <h2 id="lp-cta-title">Tu negocio tiene algo que ofrecer. Hagamos que más personas puedan descubrirlo.</h2>
+                <p>Conversemos sobre tu proyecto y te asesoramos para encontrar la solución adecuada para tus objetivos.</p>
+            </div>
+            <a class="lp-button lp-button--light" href={whatsappURL} target="_blank" rel="noopener noreferrer">
+                Hablemos de tu proyecto <span aria-hidden="true">→</span>
+            </a>
+        </section>
+
+        <nav class="lp-related" aria-label="Más información">
+            <a href="/servicios/">Conoce todas las soluciones web de infiCode <span aria-hidden="true">→</span></a>
+            <a href="/#Contacto">Visita la página principal y conoce infiCode</a>
+        </nav>
+    </main>
+
+    <Footer />
+    <script is:inline src="/main.js"></script>
+</body>
+</html>
+
+<style>
+    .landing-page {
+        width: min(1180px, calc(100% - 60px));
+        margin: 0 auto;
+        padding: 18px 0 90px;
+        color: #1c1c1c;
+    }
+
+    .lp-breadcrumb {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+        margin-bottom: 24px;
+        color: #757575;
+        font-size: 13px;
+    }
+
+    .lp-breadcrumb a,
+    .lp-related a {
+        color: #3f71ae;
+    }
+
+    .lp-hero {
+        position: relative;
+        display: grid;
+        min-height: 430px;
+        grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
+        align-items: center;
+        gap: 24px;
+        overflow: hidden;
+        padding: 52px clamp(28px, 6vw, 76px);
+        border: 1px solid #e4edf8;
+        border-radius: 24px;
+        background:
+            radial-gradient(circle at 82% 45%, #e8f1ff 0, #f8fbff 34%, transparent 66%),
+            #fff;
+        box-sizing: border-box;
+    }
+
+    .lp-hero__content {
+        position: relative;
+        z-index: 1;
+    }
+
+    .lp-eyebrow {
+        margin: 0 0 14px;
+        color: #3f71ae;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+    }
+
+    .lp-hero h1 {
+        max-width: 700px;
+        margin: 0;
+        font-size: clamp(36px, 4.7vw, 58px);
+        font-weight: 700;
+        line-height: 1.12;
+        letter-spacing: -0.04em;
+    }
+
+    .lp-lead {
+        max-width: 660px;
+        margin: 22px 0 0;
+        color: #667085;
+        font-size: 17px;
+        line-height: 1.8;
+    }
+
+    .lp-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 28px;
+    }
+
+    .lp-button {
+        display: inline-flex;
+        min-height: 48px;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 0 22px;
+        border: 1px solid transparent;
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: 600;
+        transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease;
+    }
+
+    .lp-button:hover {
+        transform: translateY(-2px);
+    }
+
+    .lp-button--primary {
+        background: #3f71ae;
+        color: #fff;
+    }
+
+    .lp-button--primary:hover {
+        background: #386297;
+    }
+
+    .lp-button--secondary {
+        border-color: #d7e2f0;
+        background: #fff;
+        color: #315d91;
+    }
+
+    .lp-button--secondary:hover {
+        border-color: #3f71ae;
+    }
+
+    .lp-service-area {
+        margin: 18px 0 0;
+        color: #737d89;
+        font-size: 12px;
+    }
+
+    .lp-hero__visual {
+        position: relative;
+        display: grid;
+        min-height: 280px;
+        place-items: center;
+    }
+
+    .lp-preview {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        width: min(300px, 100%);
+        min-height: 225px;
+        flex-direction: column;
+        justify-content: center;
+        gap: 16px;
+        padding: 30px;
+        border: 1px solid #fff;
+        border-radius: 16px;
+        background: #fffffff0;
+        box-shadow: 0 24px 70px #315d9120;
+        box-sizing: border-box;
+    }
+
+    .lp-preview__label {
+        color: #3f71ae;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .lp-preview__title {
+        width: 82%;
+        height: 18px;
+        border-radius: 8px;
+        background: #dce8f7;
+    }
+
+    .lp-preview__line {
+        width: 100%;
+        height: 7px;
+        border-radius: 8px;
+        background: #edf2f8;
+    }
+
+    .lp-preview__line--short {
+        width: 72%;
+    }
+
+    .lp-preview__button {
+        display: inline-flex;
+        min-height: 38px;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 4px;
+        padding: 0 12px;
+        border-radius: 5px;
+        background: #3f71ae;
+        color: #fff;
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    .lp-preview__button span {
+        font-size: 16px;
+    }
+
+    .lp-hero__orb {
+        position: absolute;
+        width: 250px;
+        height: 250px;
+        border: 1px solid #3f71ae30;
+        border-radius: 50%;
+    }
+
+    .lp-hero__orb--two {
+        width: 190px;
+        height: 190px;
+        border-color: #3f71ae20;
+    }
+
+    .lp-section {
+        padding-top: 88px;
+    }
+
+    .lp-section__heading {
+        max-width: 760px;
+        margin: 0 auto 34px;
+        text-align: center;
+    }
+
+    .lp-section h2,
+    .lp-cta h2 {
+        margin: 0;
+        font-size: clamp(28px, 4vw, 40px);
+        line-height: 1.2;
+        letter-spacing: -0.025em;
+    }
+
+    .lp-section__heading > p:last-child,
+    .lp-client__intro > p:last-child {
+        margin: 12px 0 0;
+        color: #737d89;
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    .lp-definition {
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        gap: clamp(28px, 6vw, 76px);
+        align-items: start;
+    }
+
+    .lp-definition h2 {
+        max-width: 460px;
+    }
+
+    .lp-copy p {
+        margin: 0;
+        color: #5f6b78;
+        font-size: 15px;
+        line-height: 1.8;
+    }
+
+    .lp-copy p + p {
+        margin-top: 16px;
+    }
+
+    .lp-usecases {
+        padding: 76px clamp(20px, 5vw, 64px);
+        border-radius: 20px;
+        background: #f5f7fa;
+    }
+
+    .lp-card-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .lp-card {
+        min-height: 150px;
+        padding: 22px;
+        border: 1px solid #e6edf5;
+        border-radius: 14px;
+        background: #fff;
+        box-shadow: 0 8px 24px #203b5c0d;
+        box-sizing: border-box;
+    }
+
+    .lp-card__number {
+        color: #3f71ae;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+    }
+
+    .lp-card p {
+        margin: 14px 0 0;
+        color: #4c5968;
+        font-size: 14px;
+        line-height: 1.65;
+    }
+
+    .lp-note {
+        margin: 18px 0 0;
+        color: #737d89;
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    .lp-feature-list,
+    .lp-guarantee__list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px 28px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .lp-feature-list li,
+    .lp-guarantee__list li,
+    .lp-client__list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        color: #465364;
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .lp-feature-list li > span,
+    .lp-guarantee__list li > span {
+        display: grid;
+        width: 24px;
+        height: 24px;
+        flex: 0 0 24px;
+        place-items: center;
+        border-radius: 50%;
+        background: #e1edfa;
+        color: #3f71ae;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .lp-process {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0 30px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        counter-reset: process;
+    }
+
+    .lp-process__step {
+        display: grid;
+        grid-template-columns: 42px minmax(0, 1fr);
+        gap: 16px;
+        padding: 24px 0;
+        border-top: 1px solid #dfe7f0;
+        counter-increment: process;
+    }
+
+    .lp-process__number {
+        display: grid;
+        width: 38px;
+        height: 38px;
+        place-items: center;
+        border-radius: 50%;
+        background: #e9f1fb;
+        color: #3f71ae;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .lp-process__step h3 {
+        margin: 0 0 8px;
+        font-size: 17px;
+        line-height: 1.4;
+    }
+
+    .lp-process__step p {
+        margin: 0;
+        color: #737d89;
+        font-size: 13px;
+        line-height: 1.75;
+    }
+
+    .lp-client {
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        gap: 24px 56px;
+        align-items: start;
+        padding: 58px clamp(22px, 5vw, 64px);
+        border-radius: 20px;
+        background: #f5f8fc;
+    }
+
+    .lp-client__intro h2 {
+        max-width: 450px;
+    }
+
+    .lp-client__list {
+        display: grid;
+        gap: 14px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .lp-client__list li > span {
+        color: #3f71ae;
+        font-size: 18px;
+        font-weight: 600;
+        line-height: 1.35;
+    }
+
+    .lp-client__note {
+        grid-column: 2;
+        margin: 0;
+        color: #737d89;
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    .lp-quality {
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        gap: clamp(28px, 6vw, 76px);
+        align-items: start;
+    }
+
+    .lp-quality__intro h2 {
+        max-width: 460px;
+    }
+
+    .lp-quality__intro > p:last-child,
+    .lp-quality__details > p:first-child {
+        color: #637080;
+        font-size: 14px;
+        line-height: 1.75;
+    }
+
+    .lp-quality__intro > p:last-child {
+        margin: 14px 0 0;
+    }
+
+    .lp-quality__details > p:first-child {
+        margin: 0 0 16px;
+    }
+
+    .lp-score-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .lp-score-list li {
+        padding: 8px 12px;
+        border: 1px solid #dce8f7;
+        border-radius: 20px;
+        background: #f5f9ff;
+        color: #315d91;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .lp-score-commitment {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 18px;
+        align-items: center;
+        margin-top: 24px;
+        padding: 22px;
+        border: 1px solid #dce8f7;
+        border-radius: 14px;
+        background: #fff;
+    }
+
+    .lp-score-commitment__value {
+        color: #3f71ae;
+        font-size: 34px;
+        font-weight: 700;
+        letter-spacing: -0.04em;
+        white-space: nowrap;
+    }
+
+    .lp-score-commitment p {
+        margin: 0;
+        color: #536273;
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    .lp-guarantee {
+        padding: 70px clamp(20px, 5vw, 64px);
+        border-radius: 20px;
+        background: #f5f7fa;
+    }
+
+    .lp-faq__list {
+        display: grid;
+        gap: 10px;
+    }
+
+    .lp-faq details {
+        padding: 19px 22px;
+        border: 1px solid #e2eaf3;
+        border-radius: 12px;
+        background: #fff;
+    }
+
+    .lp-faq summary {
+        position: relative;
+        padding-right: 28px;
+        color: #263547;
+        font-size: 15px;
+        font-weight: 600;
+        line-height: 1.55;
+        cursor: pointer;
+        list-style: none;
+    }
+
+    .lp-faq summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .lp-faq summary::after {
+        position: absolute;
+        top: 0;
+        right: 0;
+        color: #3f71ae;
+        content: "+";
+        font-size: 21px;
+        line-height: 1;
+    }
+
+    .lp-faq details[open] summary::after {
+        content: "−";
+    }
+
+    .lp-faq details > p {
+        margin: 12px 28px 0 0;
+        color: #687585;
+        font-size: 14px;
+        line-height: 1.75;
+    }
+
+    .lp-cta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 30px;
+        margin-top: 88px;
+        padding: clamp(30px, 5vw, 56px);
+        border-radius: 18px;
+        background: linear-gradient(120deg, #193c68, #3f71ae);
+        color: #fff;
+    }
+
+    .lp-cta .lp-eyebrow {
+        color: #c7ddf7;
+    }
+
+    .lp-cta h2 {
+        max-width: 700px;
+        font-size: clamp(27px, 4vw, 38px);
+    }
+
+    .lp-cta > div > p:last-child {
+        max-width: 600px;
+        margin: 12px 0 0;
+        color: #e0eaf6;
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .lp-button--light {
+        flex: 0 0 auto;
+        background: #fff;
+        color: #315d91;
+    }
+
+    .lp-button--light:hover {
+        background: #eef4fb;
+    }
+
+    .lp-related {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 16px;
+        margin-top: 28px;
+        font-size: 13px;
+    }
+
+    .lp-button:focus-visible,
+    .lp-related a:focus-visible,
+    .lp-breadcrumb a:focus-visible,
+    .lp-faq summary:focus-visible {
+        outline: 3px solid #87b6ea;
+        outline-offset: 3px;
+    }
+
+    @media (max-width: 900px) {
+        .lp-hero {
+            grid-template-columns: minmax(0, 1fr) minmax(220px, 0.7fr);
+            padding-right: 38px;
+            padding-left: 38px;
+        }
+
+        .lp-card-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .lp-cta {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+    }
+
+    @media (max-width: 760px) {
+        .landing-page {
+            width: min(100% - 32px, 620px);
+            padding-top: 14px;
+            padding-bottom: 56px;
+        }
+
+        .lp-breadcrumb {
+            margin-bottom: 18px;
+        }
+
+        .lp-hero {
+            min-height: 0;
+            grid-template-columns: 1fr;
+            padding: 38px clamp(22px, 6vw, 42px);
+        }
+
+        .lp-hero h1 {
+            font-size: clamp(34px, 9vw, 48px);
+        }
+
+        .lp-lead {
+            font-size: 15px;
+            line-height: 1.75;
+        }
+
+        .lp-hero__visual {
+            min-height: 240px;
+            margin-top: 4px;
+        }
+
+        .lp-section {
+            padding-top: 64px;
+        }
+
+        .lp-definition,
+        .lp-quality,
+        .lp-client {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .lp-client__note {
+            grid-column: 1;
+        }
+
+        .lp-usecases,
+        .lp-guarantee {
+            padding: 52px 20px;
+        }
+
+        .lp-feature-list,
+        .lp-guarantee__list {
+            grid-template-columns: 1fr;
+        }
+
+        .lp-process {
+            grid-template-columns: 1fr;
+        }
+
+        .lp-cta {
+            margin-top: 64px;
+        }
+    }
+
+    @media (max-width: 520px) {
+        .lp-card-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .lp-card {
+            min-height: 0;
+        }
+
+        .lp-score-commitment {
+            grid-template-columns: 1fr;
+            gap: 8px;
+        }
+
+        .lp-actions {
+            align-items: stretch;
+            flex-direction: column;
+        }
+
+        .lp-button {
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .lp-related {
+            flex-direction: column;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .lp-button {
+            transition: none;
+        }
+    }
+</style>
