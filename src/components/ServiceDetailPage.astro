@@ -1,0 +1,970 @@
+---
+import Footer from "./Footer.astro";
+import Header from "./Header.astro";
+import Preloader from "./Preloader.astro";
+import type { ServicePageContent } from "../data/servicePages";
+
+interface Props {
+    page: ServicePageContent;
+}
+
+const { page } = Astro.props;
+const canonicalURL = new URL(page.path, Astro.site);
+const socialImageURL = new URL("/IMGs/infiCode-icon_4K.jpg", Astro.site);
+const whatsappURL = `https://wa.me/573105643869?text=${encodeURIComponent(page.whatsappMessage)}`;
+const serviceStructuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "Organization",
+            "@id": "https://inficode.co/#organization",
+            name: "infiCode",
+            url: "https://inficode.co/",
+        },
+        {
+            "@type": "Service",
+            "@id": `${canonicalURL.href}#service`,
+            name: page.serviceName,
+            serviceType: page.serviceName,
+            description: page.description,
+            url: canonicalURL.href,
+            areaServed: {
+                "@type": "Country",
+                name: "Colombia",
+            },
+            provider: {
+                "@id": "https://inficode.co/#organization",
+            },
+        },
+    ],
+};
+
+const guaranteeItems = [
+    "Visualización correcta en diferentes dispositivos.",
+    "Revisión de la escritura de los textos incluidos en el alcance.",
+    "Funcionamiento correcto de los elementos desarrollados.",
+    "Verificación de que la página cargue correctamente.",
+];
+
+const qualityCategories = ["SEO", "Accesibilidad", "Rendimiento", "Buenas prácticas"];
+---
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content={page.description}>
+    <link rel="canonical" href={canonicalURL.href}>
+    <link rel="icon" href="/ICONs/icon-infiCode.png">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/estilos/1024.css">
+    <title>{page.title}</title>
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_CO">
+    <meta property="og:site_name" content="infiCode">
+    <meta property="og:title" content={page.title}>
+    <meta property="og:description" content={page.description}>
+    <meta property="og:url" content={canonicalURL.href}>
+    <meta property="og:image" content={socialImageURL.href}>
+    <meta property="og:image:alt" content="Símbolo de infiCode">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content={page.title}>
+    <meta name="twitter:description" content={page.description}>
+    <meta name="twitter:image" content={socialImageURL.href}>
+    <meta name="twitter:image:alt" content="Símbolo de infiCode">
+    <script type="application/ld+json" set:html={JSON.stringify(serviceStructuredData)} />
+</head>
+<body>
+    <Preloader />
+    <Header />
+
+    <main class="service-detail" id="inicio-servicios">
+        <nav class="service-detail__breadcrumb" aria-label="Ruta de navegación">
+            <a href="/">Inicio</a>
+            <span aria-hidden="true">/</span>
+            <a href="/servicios/">Servicios</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">{page.serviceName.replace("Diseño y desarrollo de ", "")}</span>
+        </nav>
+
+        <section class="service-detail__hero" aria-labelledby="service-detail-title">
+            <div class="service-detail__hero-content">
+                <p class="service-detail__eyebrow">{page.keyword}</p>
+                <h1 id="service-detail-title">{page.keyword}</h1>
+                <p class="service-detail__lead">{page.heroText}</p>
+                <div class="service-detail__actions">
+                    <a class="service-detail__button service-detail__button--primary" href={whatsappURL} target="_blank" rel="noopener noreferrer">
+                        Solicitar asesoría <span aria-hidden="true">→</span>
+                    </a>
+                    <a class="service-detail__button service-detail__button--secondary" href="#proceso">
+                        Conoce el proceso
+                    </a>
+                </div>
+                <p class="service-detail__market">Diseño y desarrollo para empresas y negocios en Colombia.</p>
+            </div>
+            <div class="service-detail__visual" aria-hidden="true">
+                <div class="service-detail__mockup">
+                    <span class="service-detail__mockup-eyebrow">{page.visual.eyebrow}</span>
+                    <span class="service-detail__mockup-title">{page.visual.title}</span>
+                    {page.visual.details.map((detail) => (
+                        <span class="service-detail__mockup-row">
+                            <span class="service-detail__mockup-dot"></span>
+                            {detail}
+                        </span>
+                    ))}
+                    <span class="service-detail__mockup-action">{page.visual.action} <span>→</span></span>
+                </div>
+                <span class="service-detail__orb service-detail__orb--outer"></span>
+                <span class="service-detail__orb service-detail__orb--inner"></span>
+            </div>
+        </section>
+
+        <section class="service-detail__section service-detail__definition" aria-labelledby="service-definition-title">
+            <div>
+                <p class="service-detail__eyebrow">{page.definition.eyebrow}</p>
+                <h2 id="service-definition-title">{page.definition.title}</h2>
+            </div>
+            <div class="service-detail__copy">
+                {page.definition.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+            </div>
+        </section>
+
+        <section class="service-detail__section service-detail__audience" aria-labelledby="service-audience-title">
+            <div class="service-detail__section-heading">
+                <p class="service-detail__eyebrow">{page.audience.eyebrow}</p>
+                <h2 id="service-audience-title">{page.audience.title}</h2>
+                <p>{page.audience.intro}</p>
+            </div>
+            <ul class="service-detail__audience-grid">
+                {page.audience.items.map((item, index) => (
+                    <li class="service-detail__audience-card">
+                        <span class="service-detail__number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                        <p>{item}</p>
+                    </li>
+                ))}
+            </ul>
+            <p class="service-detail__note">{page.audience.note}</p>
+        </section>
+
+        <section class="service-detail__section service-detail__features" aria-labelledby="service-features-title">
+            <div class="service-detail__section-heading">
+                <p class="service-detail__eyebrow">{page.features.eyebrow}</p>
+                <h2 id="service-features-title">{page.features.title}</h2>
+                <p>{page.features.intro}</p>
+            </div>
+            <ul class="service-detail__feature-list">
+                {page.features.items.map((item) => (
+                    <li><span aria-hidden="true">✓</span>{item}</li>
+                ))}
+            </ul>
+            <p class="service-detail__note">{page.features.note}</p>
+        </section>
+
+        <section class="service-detail__section" id="proceso" aria-labelledby="service-process-title">
+            <div class="service-detail__section-heading">
+                <p class="service-detail__eyebrow">Diseño aprobado antes de desarrollar</p>
+                <h2 id="service-process-title">Así trabajamos tu proyecto</h2>
+                <p>Te acompañamos desde el prototipo visual hasta las pruebas y la entrega del sitio.</p>
+            </div>
+            <ol class="service-detail__process">
+                {page.process.map((step, index) => (
+                    <li class="service-detail__process-step">
+                        <span class="service-detail__process-number">{String(index + 1).padStart(2, "0")}</span>
+                        <div>
+                            <h3>{step.title}</h3>
+                            <p>{step.description}</p>
+                        </div>
+                    </li>
+                ))}
+            </ol>
+        </section>
+
+        <section class="service-detail__section service-detail__materials" aria-labelledby="service-materials-title">
+            <div class="service-detail__materials-intro">
+                <p class="service-detail__eyebrow">Empezamos con lo que tienes</p>
+                <h2 id="service-materials-title">Materiales para conocer tu proyecto</h2>
+                <p>Según lo que tengas disponible, podemos pedirte:</p>
+            </div>
+            <ul class="service-detail__materials-list">
+                {page.materials.map((material) => <li><span aria-hidden="true">+</span>{material}</li>)}
+            </ul>
+            <p class="service-detail__materials-note">{page.materialsNote}</p>
+        </section>
+
+        <section class="service-detail__section service-detail__quality" aria-labelledby="service-quality-title">
+            <div class="service-detail__quality-intro">
+                <p class="service-detail__eyebrow">Calidad técnica</p>
+                <h2 id="service-quality-title">Revisamos el proyecto antes de entregarlo</h2>
+                <p>{page.qualityIntro}</p>
+            </div>
+            <div class="service-detail__quality-details">
+                <p>Las cuatro categorías reciben una puntuación de 0 a 100 y contribuyen a una puntuación global:</p>
+                <ul class="service-detail__score-list">
+                    {qualityCategories.map((category) => <li>{category}</li>)}
+                </ul>
+                <div class="service-detail__commitment">
+                    <span class="service-detail__commitment-score">90/100</span>
+                    <p>
+                        infiCode garantiza una puntuación <strong>global mínima de 90/100</strong>. Procuramos que cada categoría individual también supere los 90 puntos, pero la garantía corresponde a la puntuación global.
+                    </p>
+                </div>
+                <p class="service-detail__note">
+                    Estas puntuaciones son evaluaciones técnicas; no garantizan posiciones en Google ni resultados de ventas.
+                </p>
+            </div>
+        </section>
+
+        <section class="service-detail__section service-detail__guarantee" aria-labelledby="service-guarantee-title">
+            <div class="service-detail__section-heading">
+                <p class="service-detail__eyebrow">Sobre el alcance aprobado</p>
+                <h2 id="service-guarantee-title">¿Qué contempla la garantía?</h2>
+                <p>Revisamos estos aspectos de los elementos desarrollados dentro del diseño y alcance aprobados:</p>
+            </div>
+            <ul class="service-detail__guarantee-list">
+                {guaranteeItems.map((item) => <li><span aria-hidden="true">✓</span>{item}</li>)}
+            </ul>
+            <p class="service-detail__note">
+                La garantía no contempla agregar secciones nuevas que no formen parte del diseño y alcance previamente aprobados.
+            </p>
+        </section>
+
+        <section class="service-detail__section service-detail__faq" aria-labelledby="service-faq-title">
+            <div class="service-detail__section-heading">
+                <p class="service-detail__eyebrow">Información para decidir</p>
+                <h2 id="service-faq-title">Preguntas frecuentes sobre {page.serviceName.toLowerCase()}</h2>
+            </div>
+            <div class="service-detail__faq-list">
+                {page.faqs.map((faq) => (
+                    <details>
+                        <summary>{faq.question}</summary>
+                        <p>{faq.answer}</p>
+                    </details>
+                ))}
+            </div>
+        </section>
+
+        <section class="service-detail__cta" aria-labelledby="service-cta-title">
+            <div>
+                <p class="service-detail__eyebrow">Hablemos de tu proyecto</p>
+                <h2 id="service-cta-title">{page.ctaTitle}</h2>
+                <p>{page.ctaText}</p>
+            </div>
+            <a class="service-detail__button service-detail__button--light" href={whatsappURL} target="_blank" rel="noopener noreferrer">
+                Hablemos de tu proyecto <span aria-hidden="true">→</span>
+            </a>
+        </section>
+
+        <nav class="service-detail__related" aria-label="Más información">
+            <a href="/servicios/">Ver todas las soluciones web de infiCode <span aria-hidden="true">→</span></a>
+            <a href="/servicios/landing-pages/">Conoce el servicio de landing pages</a>
+            <a href="/#Contacto">Visita la página principal y conoce infiCode</a>
+        </nav>
+    </main>
+
+    <Footer />
+    <script is:inline src="/main.js"></script>
+</body>
+</html>
+
+<style>
+    .service-detail {
+        width: min(1180px, calc(100% - 60px));
+        margin: 0 auto;
+        padding: 18px 0 90px;
+        color: #1c1c1c;
+    }
+
+    .service-detail__breadcrumb {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+        margin-bottom: 24px;
+        color: #757575;
+        font-size: 13px;
+    }
+
+    .service-detail__breadcrumb a,
+    .service-detail__related a {
+        color: #3f71ae;
+    }
+
+    .service-detail__hero {
+        position: relative;
+        display: grid;
+        min-height: 430px;
+        grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
+        align-items: center;
+        gap: 24px;
+        overflow: hidden;
+        padding: 52px clamp(28px, 6vw, 76px);
+        border: 1px solid #e4edf8;
+        border-radius: 24px;
+        background:
+            radial-gradient(circle at 82% 45%, #e8f1ff 0, #f8fbff 34%, transparent 66%),
+            #fff;
+        box-sizing: border-box;
+    }
+
+    .service-detail__hero-content {
+        position: relative;
+        z-index: 1;
+    }
+
+    .service-detail__eyebrow {
+        margin: 0 0 14px;
+        color: #3f71ae;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+    }
+
+    .service-detail__hero h1 {
+        max-width: 700px;
+        margin: 0;
+        font-size: clamp(36px, 4.7vw, 58px);
+        font-weight: 700;
+        line-height: 1.12;
+        letter-spacing: -0.04em;
+    }
+
+    .service-detail__lead {
+        max-width: 660px;
+        margin: 22px 0 0;
+        color: #667085;
+        font-size: 17px;
+        line-height: 1.8;
+    }
+
+    .service-detail__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 28px;
+    }
+
+    .service-detail__button {
+        display: inline-flex;
+        min-height: 48px;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 0 22px;
+        border: 1px solid transparent;
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: 600;
+        transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease;
+    }
+
+    .service-detail__button:hover {
+        transform: translateY(-2px);
+    }
+
+    .service-detail__button--primary {
+        background: #3f71ae;
+        color: #fff;
+    }
+
+    .service-detail__button--primary:hover {
+        background: #386297;
+    }
+
+    .service-detail__button--secondary {
+        border-color: #d7e2f0;
+        background: #fff;
+        color: #315d91;
+    }
+
+    .service-detail__button--secondary:hover {
+        border-color: #3f71ae;
+    }
+
+    .service-detail__market {
+        margin: 18px 0 0;
+        color: #737d89;
+        font-size: 12px;
+    }
+
+    .service-detail__visual {
+        position: relative;
+        display: grid;
+        min-height: 280px;
+        place-items: center;
+    }
+
+    .service-detail__mockup {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        width: min(310px, 100%);
+        min-height: 230px;
+        flex-direction: column;
+        justify-content: center;
+        gap: 15px;
+        padding: 28px;
+        border: 1px solid #fff;
+        border-radius: 16px;
+        background: #fffffff0;
+        box-shadow: 0 24px 70px #315d9120;
+        box-sizing: border-box;
+    }
+
+    .service-detail__mockup-eyebrow {
+        color: #3f71ae;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+    }
+
+    .service-detail__mockup-title {
+        color: #263547;
+        font-size: 17px;
+        font-weight: 700;
+        line-height: 1.3;
+    }
+
+    .service-detail__mockup-row {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        color: #647184;
+        font-size: 12px;
+    }
+
+    .service-detail__mockup-dot {
+        width: 7px;
+        height: 7px;
+        flex: 0 0 7px;
+        border-radius: 50%;
+        background: #83a9d8;
+    }
+
+    .service-detail__mockup-action {
+        display: flex;
+        min-height: 38px;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 2px;
+        padding: 0 12px;
+        border-radius: 5px;
+        background: #3f71ae;
+        color: #fff;
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    .service-detail__mockup-action > span {
+        font-size: 16px;
+    }
+
+    .service-detail__orb {
+        position: absolute;
+        width: 250px;
+        height: 250px;
+        border: 1px solid #3f71ae30;
+        border-radius: 50%;
+    }
+
+    .service-detail__orb--inner {
+        width: 190px;
+        height: 190px;
+        border-color: #3f71ae20;
+    }
+
+    .service-detail__section {
+        padding-top: 88px;
+    }
+
+    .service-detail__section-heading {
+        max-width: 760px;
+        margin: 0 auto 34px;
+        text-align: center;
+    }
+
+    .service-detail__section h2,
+    .service-detail__cta h2 {
+        margin: 0;
+        font-size: clamp(28px, 4vw, 40px);
+        line-height: 1.2;
+        letter-spacing: -0.025em;
+    }
+
+    .service-detail__section-heading > p:last-child,
+    .service-detail__materials-intro > p:last-child {
+        margin: 12px 0 0;
+        color: #737d89;
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    .service-detail__definition,
+    .service-detail__quality {
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        gap: clamp(28px, 6vw, 76px);
+        align-items: start;
+    }
+
+    .service-detail__definition h2,
+    .service-detail__quality-intro h2 {
+        max-width: 480px;
+    }
+
+    .service-detail__copy p {
+        margin: 0;
+        color: #5f6b78;
+        font-size: 15px;
+        line-height: 1.8;
+    }
+
+    .service-detail__copy p + p {
+        margin-top: 16px;
+    }
+
+    .service-detail__audience {
+        padding: 76px clamp(20px, 5vw, 64px);
+        border-radius: 20px;
+        background: #f5f7fa;
+    }
+
+    .service-detail__audience-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .service-detail__audience-card {
+        min-height: 150px;
+        padding: 22px;
+        border: 1px solid #e6edf5;
+        border-radius: 14px;
+        background: #fff;
+        box-shadow: 0 8px 24px #203b5c0d;
+        box-sizing: border-box;
+    }
+
+    .service-detail__number {
+        color: #3f71ae;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+    }
+
+    .service-detail__audience-card p {
+        margin: 14px 0 0;
+        color: #4c5968;
+        font-size: 14px;
+        line-height: 1.65;
+    }
+
+    .service-detail__note {
+        margin: 18px 0 0;
+        color: #737d89;
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    .service-detail__feature-list,
+    .service-detail__guarantee-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px 28px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .service-detail__feature-list li,
+    .service-detail__guarantee-list li,
+    .service-detail__materials-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        color: #465364;
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .service-detail__feature-list li > span,
+    .service-detail__guarantee-list li > span {
+        display: grid;
+        width: 24px;
+        height: 24px;
+        flex: 0 0 24px;
+        place-items: center;
+        border-radius: 50%;
+        background: #e1edfa;
+        color: #3f71ae;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .service-detail__process {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0 30px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .service-detail__process-step {
+        display: grid;
+        grid-template-columns: 42px minmax(0, 1fr);
+        gap: 16px;
+        padding: 24px 0;
+        border-top: 1px solid #dfe7f0;
+    }
+
+    .service-detail__process-number {
+        display: grid;
+        width: 38px;
+        height: 38px;
+        place-items: center;
+        border-radius: 50%;
+        background: #e9f1fb;
+        color: #3f71ae;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .service-detail__process-step h3 {
+        margin: 0 0 8px;
+        font-size: 17px;
+        line-height: 1.4;
+    }
+
+    .service-detail__process-step p {
+        margin: 0;
+        color: #737d89;
+        font-size: 13px;
+        line-height: 1.75;
+    }
+
+    .service-detail__materials {
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        gap: 24px 56px;
+        align-items: start;
+        padding: 58px clamp(22px, 5vw, 64px);
+        border-radius: 20px;
+        background: #f5f8fc;
+    }
+
+    .service-detail__materials-intro h2 {
+        max-width: 460px;
+    }
+
+    .service-detail__materials-list {
+        display: grid;
+        gap: 14px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .service-detail__materials-list li > span {
+        color: #3f71ae;
+        font-size: 18px;
+        font-weight: 600;
+        line-height: 1.35;
+    }
+
+    .service-detail__materials-note {
+        grid-column: 2;
+        margin: 0;
+        color: #737d89;
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    .service-detail__quality-intro > p:last-child,
+    .service-detail__quality-details > p:first-child {
+        color: #637080;
+        font-size: 14px;
+        line-height: 1.75;
+    }
+
+    .service-detail__quality-intro > p:last-child {
+        margin: 14px 0 0;
+    }
+
+    .service-detail__quality-details > p:first-child {
+        margin: 0 0 16px;
+    }
+
+    .service-detail__score-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .service-detail__score-list li {
+        padding: 8px 12px;
+        border: 1px solid #dce8f7;
+        border-radius: 20px;
+        background: #f5f9ff;
+        color: #315d91;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .service-detail__commitment {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 18px;
+        align-items: center;
+        margin-top: 24px;
+        padding: 22px;
+        border: 1px solid #dce8f7;
+        border-radius: 14px;
+        background: #fff;
+    }
+
+    .service-detail__commitment-score {
+        color: #3f71ae;
+        font-size: 34px;
+        font-weight: 700;
+        letter-spacing: -0.04em;
+        white-space: nowrap;
+    }
+
+    .service-detail__commitment p {
+        margin: 0;
+        color: #536273;
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    .service-detail__guarantee {
+        padding: 70px clamp(20px, 5vw, 64px);
+        border-radius: 20px;
+        background: #f5f7fa;
+    }
+
+    .service-detail__faq-list {
+        display: grid;
+        gap: 10px;
+    }
+
+    .service-detail__faq details {
+        padding: 19px 22px;
+        border: 1px solid #e2eaf3;
+        border-radius: 12px;
+        background: #fff;
+    }
+
+    .service-detail__faq summary {
+        position: relative;
+        padding-right: 28px;
+        color: #263547;
+        font-size: 15px;
+        font-weight: 600;
+        line-height: 1.55;
+        cursor: pointer;
+        list-style: none;
+    }
+
+    .service-detail__faq summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .service-detail__faq summary::after {
+        position: absolute;
+        top: 0;
+        right: 0;
+        color: #3f71ae;
+        content: "+";
+        font-size: 21px;
+        line-height: 1;
+    }
+
+    .service-detail__faq details[open] summary::after {
+        content: "−";
+    }
+
+    .service-detail__faq details > p {
+        margin: 12px 28px 0 0;
+        color: #687585;
+        font-size: 14px;
+        line-height: 1.75;
+    }
+
+    .service-detail__cta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 30px;
+        margin-top: 88px;
+        padding: clamp(30px, 5vw, 56px);
+        border-radius: 18px;
+        background: linear-gradient(120deg, #193c68, #3f71ae);
+        color: #fff;
+    }
+
+    .service-detail__cta .service-detail__eyebrow {
+        color: #c7ddf7;
+    }
+
+    .service-detail__cta h2 {
+        max-width: 700px;
+        font-size: clamp(27px, 4vw, 38px);
+    }
+
+    .service-detail__cta > div > p:last-child {
+        max-width: 600px;
+        margin: 12px 0 0;
+        color: #e0eaf6;
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .service-detail__button--light {
+        flex: 0 0 auto;
+        background: #fff;
+        color: #315d91;
+    }
+
+    .service-detail__button--light:hover {
+        background: #eef4fb;
+    }
+
+    .service-detail__related {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 16px;
+        margin-top: 28px;
+        font-size: 13px;
+    }
+
+    .service-detail__button:focus-visible,
+    .service-detail__related a:focus-visible,
+    .service-detail__breadcrumb a:focus-visible,
+    .service-detail__faq summary:focus-visible {
+        outline: 3px solid #87b6ea;
+        outline-offset: 3px;
+    }
+
+    @media (max-width: 900px) {
+        .service-detail__hero {
+            grid-template-columns: minmax(0, 1fr) minmax(220px, 0.7fr);
+            padding-right: 38px;
+            padding-left: 38px;
+        }
+
+        .service-detail__audience-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .service-detail__cta {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+    }
+
+    @media (max-width: 760px) {
+        .service-detail {
+            width: min(100% - 32px, 620px);
+            padding-top: 14px;
+            padding-bottom: 56px;
+        }
+
+        .service-detail__breadcrumb {
+            margin-bottom: 18px;
+        }
+
+        .service-detail__hero {
+            min-height: 0;
+            grid-template-columns: 1fr;
+            padding: 38px clamp(22px, 6vw, 42px);
+        }
+
+        .service-detail__hero h1 {
+            font-size: clamp(34px, 9vw, 48px);
+        }
+
+        .service-detail__lead {
+            font-size: 15px;
+            line-height: 1.75;
+        }
+
+        .service-detail__visual {
+            min-height: 250px;
+            margin-top: 4px;
+        }
+
+        .service-detail__section {
+            padding-top: 64px;
+        }
+
+        .service-detail__definition,
+        .service-detail__quality,
+        .service-detail__materials {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .service-detail__materials-note {
+            grid-column: 1;
+        }
+
+        .service-detail__audience,
+        .service-detail__guarantee {
+            padding: 52px 20px;
+        }
+
+        .service-detail__feature-list,
+        .service-detail__guarantee-list,
+        .service-detail__process {
+            grid-template-columns: 1fr;
+        }
+
+        .service-detail__cta {
+            margin-top: 64px;
+        }
+    }
+
+    @media (max-width: 520px) {
+        .service-detail__audience-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .service-detail__audience-card {
+            min-height: 0;
+        }
+
+        .service-detail__commitment {
+            grid-template-columns: 1fr;
+            gap: 8px;
+        }
+
+        .service-detail__actions {
+            align-items: stretch;
+            flex-direction: column;
+        }
+
+        .service-detail__button {
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .service-detail__related {
+            flex-direction: column;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .service-detail__button {
+            transition: none;
+        }
+    }
+</style>

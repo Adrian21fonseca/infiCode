@@ -1,3 +1,7 @@
+---
+const isHomePage = Astro.url.pathname === "/";
+const sectionHref = (id: string) => (isHomePage ? `#${id}` : `/#${id}`);
+---
 <header>
     <img class="reveal" src="/ICONs/infiCode-logo_4K-png.png" alt="logo-infiCode" width="150px">
 
@@ -8,10 +12,10 @@
     </div>
 
     <nav class="navbar reveal">
-        <a href="#">Inicio</a>
-        <a href="#Nosotros">Nosotros</a>
-        <a href="#Servicios">Servicios</a>
-        <a href="#Proyectos">Proyectos</a>
-        <a class="contacto" href="#Contacto">Contáctanos</a>
+        <a href={sectionHref("hero")}>Inicio</a>
+        <a href={sectionHref("Nosotros")}>Nosotros</a>
+        <a href="/servicios/">Servicios</a>
+        <a href={sectionHref("Proyectos")}>Proyectos</a>
+        <a class="contacto" href={sectionHref("Contacto")}>Contáctanos</a>
     </nav>
 </header>

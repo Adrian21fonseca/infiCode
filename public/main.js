@@ -1,33 +1,37 @@
-document.querySelector(".formulario").addEventListener("submit", function(e) {
-    e.preventDefault();
+const formulario = document.querySelector(".formulario");
 
-    // Obtener valores del formulario
-    const nombre = document.getElementById("Nombre").value.trim();
-    const correo = document.getElementById("Correo").value.trim();
-    const especializacion = document.getElementById("Especializacion").value.trim();
-    const mensaje = document.getElementById("Mensaje").value.trim();
+if (formulario) {
+    formulario.addEventListener("submit", function(e) {
+        e.preventDefault();
 
-    // Número de WhatsApp de InfiCode
-    const numeroWhatsApp = "573105643869";
+        // Obtener valores del formulario
+        const nombre = document.getElementById("Nombre").value.trim();
+        const correo = document.getElementById("Correo").value.trim();
+        const especializacion = document.getElementById("Especializacion").value.trim();
+        const mensaje = document.getElementById("Mensaje").value.trim();
 
-    // Mensaje formateado para WhatsApp
-    const texto = 
-        `Hola, soy ${nombre}.\n` +
-        `Mi especialización o tipo de negocio es: ${especializacion}.\n\n` +
-        `Mensaje:\n${mensaje}\n\n` +
-        (correo ? `Mi correo de contacto es: ${correo}` : "");
+        // Número de WhatsApp de InfiCode
+        const numeroWhatsApp = "573105643869";
 
-    // URL de WhatsApp
-    const urlWhatsApp = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(texto)}`;
+        // Mensaje formateado para WhatsApp
+        const texto =
+            `Hola, soy ${nombre}.\n` +
+            `Mi especialización o tipo de negocio es: ${especializacion}.\n\n` +
+            `Mensaje:\n${mensaje}\n\n` +
+            (correo ? `Mi correo de contacto es: ${correo}` : "");
 
-    // 🔹 Abre WhatsApp directamente
-    window.open(urlWhatsApp, "_blank");
+        // URL de WhatsApp
+        const urlWhatsApp = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(texto)}`;
 
-    // 🔹 Opcional: También podrías enviar por Gmail
-    const asunto = encodeURIComponent(`Nuevo mensaje de ${nombre}`);
-    const cuerpo = encodeURIComponent(`Nombre: ${nombre}\nCorreo: ${correo}\nEspecialización: ${especializacion}\n\nMensaje:\n${mensaje}`);
-    const mailto = `mailto:infocode25@gmail.com?subject=${asunto}&body=${cuerpo}`;
-});
+        // 🔹 Abre WhatsApp directamente
+        window.open(urlWhatsApp, "_blank");
+
+        // 🔹 Opcional: También podrías enviar por Gmail
+        const asunto = encodeURIComponent(`Nuevo mensaje de ${nombre}`);
+        const cuerpo = encodeURIComponent(`Nombre: ${nombre}\nCorreo: ${correo}\nEspecialización: ${especializacion}\n\nMensaje:\n${mensaje}`);
+        const mailto = `mailto:infocode25@gmail.com?subject=${asunto}&body=${cuerpo}`;
+    });
+}
 
 document.addEventListener('DOMContentLoaded', () => {
   // Soportamos ambos nombres que has usado en distintos momentos
@@ -58,9 +62,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const preloaderLogo = preloader?.querySelector(".preloader__logo");
 
     if (preloader && preloaderLogo) {
-        const logoAnimationFinished = new Promise((resolve) => {
-            preloaderLogo.addEventListener("animationend", resolve, { once: true });
-        });
+        const hasActiveAnimation = preloaderLogo.getAnimations().some(
+            (animation) => animation.playState === "running" || animation.playState === "pending"
+        );
+        const logoAnimationFinished = hasActiveAnimation
+            ? new Promise((resolve) => {
+                preloaderLogo.addEventListener("animationend", resolve, { once: true });
+            })
+            : Promise.resolve();
 
         const pageLoaded = document.readyState === "complete"
             ? Promise.resolve()

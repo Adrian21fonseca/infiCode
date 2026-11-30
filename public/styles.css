@@ -156,10 +156,6 @@ header a:hover{
     transition-delay: 360ms;
 }
 
-.card-informativo-servicio.scroll-reveal:nth-child(5) {
-    transition-delay: 480ms;
-}
-
 .card-informativo.scroll-reveal:nth-child(4) {
     transition-delay: 360ms;
 }
@@ -347,22 +343,23 @@ header a:hover{
 
 .cards-servicios{
     display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 22px;
 }
 
 .card-informativo-servicio{
     --service-accent: #3f71ae;
     position: relative;
-    grid-column: span 4;
+    grid-column: span 1;
     width: auto;
     min-width: 0;
     min-height: 290px;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    text-align: center;
+    align-items: flex-start;
+    text-align: left;
+    color: #1c1c1c;
     padding: 26px 22px 20px;
     overflow: hidden;
     border: 1px solid #3f71ae18;
@@ -370,11 +367,6 @@ header a:hover{
     background: #ffffff;
     box-shadow: 0 8px 24px #203b5c0d;
     transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
-}
-
-.card-informativo-servicio:nth-child(1),
-.card-informativo-servicio:nth-child(2) {
-    grid-column: span 6;
 }
 
 .card-informativo-servicio:nth-child(2) {
@@ -387,12 +379,6 @@ header a:hover{
 
 .card-informativo-servicio:nth-child(4) {
     --service-accent: #8065b5;
-    grid-column: span 4;
-}
-
-.card-informativo-servicio:nth-child(5) {
-    --service-accent: #3f9a80;
-    grid-column: span 4;
 }
 
 .card-informativo-servicio::before {
