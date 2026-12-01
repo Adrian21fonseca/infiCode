@@ -1,0 +1,47 @@
+#Nosotros{
+    padding: 80px 30px;
+}
+
+.cards{
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.card-informativo{
+    display: flex;
+    width: 230px;
+    height: 233px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-radius: 10px;
+    padding: 24px;
+    box-shadow: 0px 0px 20px #3f71ae29;
+    transition: 0.6s ease;
+}
+
+.card-informativo:hover{
+    transform: scale(1.06);
+    transition: 0.6s ease;
+}
+
+.card-informativo img{
+    padding: 14px;
+    background: #3f71ae18;
+    border-radius: 20px;
+}
+
+.card-informativo h3{
+    font-size: 20px;
+    color: #1c1c1c;
+    margin: 16px auto 0;
+}
+
+.card-informativo p{
+    font-size: 14px;
+    color: #757575;
+    margin: 16px auto 0;
+}

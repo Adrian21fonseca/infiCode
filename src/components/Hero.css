@@ -1,0 +1,184 @@
+#hero{
+    display: flex;
+    padding: 0px 0 0 30px;
+}
+
+#hero h1{
+    width: 83%;
+    margin: 0;
+    font-size: 60px;
+    line-height: 70px;
+    color: #1c1c1c;
+}
+
+#hero span{
+    color: #3F71AE;
+}
+
+#hero p{
+    width: 91%;
+    margin: 0;
+    font-size: 20px;
+    color: #757575;
+}
+
+.info-principal{
+    width: 50%;
+    padding-top: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.BTNs{
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+    align-items: center;
+}
+
+.BTNs button{
+    font-family: "Poppins", sans-serif ;
+    font-size: 14px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.btn-proyectos{
+    background: #3F71AE;
+    color: #ffffff;
+    border: none;
+    padding: 10px 30px;
+    font-weight: 600;
+    transition: 0.5s ease;
+}
+
+.btn-proyectos:hover{
+    background: #386297;
+    transition: 0.5s ease;
+}
+
+.btn-contacto{
+    background: transparent;
+    border: 2px solid #3F71AE;
+    font-weight: 600;
+    color: #3F71AE;
+    margin: 0;
+    padding: 8px 30px;
+    transition: 0.5s ease;
+}
+
+.btn-contacto:hover{
+    background: #3F71AE;
+    transition: 0.5s ease;
+    color: #ffffff;
+}
+
+.heroIlustacion{
+    width: 50%;
+}
+
+.heroIlustacion img{
+    display: flex;
+    margin: 0 auto;
+}
+
+@media (max-width: 1024px){
+
+    #hero h1{
+        font-size: 45px;
+        line-height: 1.2;
+    }
+
+    #hero p{
+        font-size: 16px;
+    }
+
+    #hero img{
+        width: 450px;
+    }
+
+    .info-principal{
+        justify-content: center;
+    }
+}
+
+@media (max-width: 920px){
+
+    #hero h1{
+        font-size: 40px;
+    }
+
+    #hero p{
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 884px){
+
+    #hero img{
+        width: 400px;
+    }
+
+    .BTNs .btn-proyectos{
+        padding: 10px 20px;
+    }
+
+    .BTNs .btn-contacto{
+        padding: 9px 20px;
+    }
+}
+
+@media (max-width: 810px){
+
+    #hero h1{
+        font-size: 38px;
+    }
+
+    .BTNs{
+        display: flex;
+        flex-direction: column;
+        align-items: start;
+    }
+}
+
+@media (max-width: 700px){
+
+    #hero{
+        display: flex;
+        flex-direction: column;
+        padding: 0 30px;
+    }
+
+    #hero h1{
+        font-size: 45px;
+    }
+
+    #hero img{
+        display: none;
+    }
+
+    .info-principal{
+        width: 100%;
+        text-align: center;
+        align-items: center;
+    }
+
+    .BTNs{
+        flex-direction: row;
+    }
+}
+
+@media (max-width: 450px){
+
+    .BTNs{
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+@media (max-width: 360px){
+    #hero h1{
+        font-size: 36px;
+    }
+}
