@@ -1,4 +1,6 @@
 ---
+import "./Header.css";
+
 const isHomePage = Astro.url.pathname === "/";
 const sectionHref = (id: string) => (isHomePage ? `#${id}` : `/#${id}`);
 ---
